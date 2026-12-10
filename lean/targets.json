@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073338-9112-HuHanSignedSquareEnergyEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify, up to switching and isomorphism, the connected signed graphs $\\Sigma=(G,\\sigma)$ attaining either sharp bound\n\n$$n-1\\le s^+(\\Sigma)\\le 2m-n+1.$$\n\nThe Lean target states the two complete classifications.\n\n1. $s^+(\\Sigma)=2m-n+1$ if and only if $G$ is a tree or $\\Sigma$ is a balanced complete signed graph.\n2. $s^+(\\Sigma)=n-1$ if and only if $G$ is a tree or $\\Sigma$ is an antibalanced complete signed graph.",
+          "title": "Hu–Han Problem 6.1 on equality in signed square-energy bounds",
+          "value": "The classification identifies which graph structures and switching classes attain each bound over arbitrary signings."
+        },
+        "zh": {
+          "statement": "在切换与同构意义下，分类使下列锐界至少一侧取等号的连通符号图 $\\Sigma=(G,\\sigma)$。\n\n$$n-1\\le s^+(\\Sigma)\\le 2m-n+1.$$\n\nLean 目标给出两个完整分类。\n\n1. $s^+(\\Sigma)=2m-n+1$ 当且仅当 $G$ 是树，或 $\\Sigma$ 是平衡的完全符号图。\n2. $s^+(\\Sigma)=n-1$ 当且仅当 $G$ 是树，或 $\\Sigma$ 是反平衡的完全符号图。",
+          "title": "Hu–Han 问题 6.1：符号图正平方能量的等号情形",
+          "value": "这一分类确定了任意边赋号下使两个锐界分别取等号的底图结构和切换等价类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Fu-Tao Hu",
+          "Xiao Han"
+        ],
+        "locator": "arXiv:2608.18492v1, Problem 6.1(i)–(ii), p. 12.",
+        "path": "README.md",
+        "prior_credit": "Hu and Han establish the bounds in Theorem 1.1 and Corollary 1.2. Proposition 5.1 and the complete-graph examples give the attaining families, and Proposition 5.2 identifies simultaneous equality with the tree case via Lemma 2.1. TrureTuring's pinned theorem HuHanSquareEnergy.result proves that the stated families exhaust both equality cases.",
+        "revision": "6aa0ae91b3335dd2979f553a76f97c24412948af",
+        "sha256": "c2199c8ea281066e0cf95e7117356445a5929fead10549eb90194c9b34670daf"
+      },
+      "state": "preparing",
+      "target_digest": "e315224df7b4a14c3b8bba76efee7f066dfba163c99222f6d72490385247912b"
+    }
+  }
 }
