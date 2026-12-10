@@ -24,6 +24,30 @@
           "value": "这一分类确定了任意边赋号下使两个锐界分别取等号的底图结构和切换等价类。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness excludes Fin 0. A singleton is connected with zero edges and energy zero, and both endpoints are zero. The two-vertex connected graph is a tree, and its signs can be switched to either uniform signing.",
+        "correspondence": {
+          "conclusion": "The upper equality is equivalent to being a tree or a balanced complete signed graph. The lower equality is equivalent to being a tree or an antibalanced complete signed graph. The target requires both directions of both equivalences.",
+          "correspondence": "Choose a labeling of the vertex set by Fin n and extend any signing to nonedges arbitrarily. Vertex relabeling permutes the adjacency indices, and switching conjugates by diagonal signs. Both preserve the energies, so the labeled membership tests classify the requested switching and isomorphism classes.",
+          "definitions": "Section 2 uses finite simple undirected graphs, a signing on edges, the real symmetric signed adjacency and the positive eigenvalue square sum with multiplicity. Balance and antibalance are switching equivalence to the respective uniform signing.",
+          "hypotheses": "Lean universally quantifies n, the simple graph on Fin n, and its Boolean signing of unordered pairs. Only adjacent pairs contribute signs, and G.Connected supplies connectivity and nonemptiness.",
+          "reviewer": "site-review-LoGogMYU9srkv9Gk53qsXW9Rt0pZyaqSbvu_eIIbv9U",
+          "scope": "The target covers both numbered parts of Problem 6.1. The bounds and the intersection of the equality classes are established in the paper. The pinned TrureTuring result supplies the exhaustiveness left open there.",
+          "source_statement": "Problem 6.1 on page 12 asks for all connected signed graphs attaining the upper endpoint in (i) and the lower endpoint in (ii), up to switching and isomorphism."
+        },
+        "dependencies": "The target imports Mathlib for simple graphs, Hermitian spectra and finite sums. The paper supplies the known bounds and attaining cases. The separate proof candidate imports the fixed TrureTuring theorem to prove the two equivalences.",
+        "domains": "Each finite graph can be transported to Fin n. Sym2 encodes unordered pairs and provides an unrestricted Boolean extension of every signature on the edges.",
+        "evidence": {
+          "audit_sha256": "1db7aa63fd72453ae8d8997b976d6f1b21b4db3da5eac08df851f91df0e34b12",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa9d0b0549a82a88505c0accf7164c5370d3dbbc23652cf0582c142a072a19ad"
+        },
+        "nonvacuity": "Signed trees realize both equality predicates. For n at least three the all-positive and all-negative complete graphs realize the respective endpoints and give different switching classes.",
+        "preparer": "site-publication-6aa0ae91b3335dd2979f553a76f97c24412948af",
+        "reviewer": "site-review-LoGogMYU9srkv9Gk53qsXW9Rt0pZyaqSbvu_eIIbv9U",
+        "source_sha256": "c2199c8ea281066e0cf95e7117356445a5929fead10549eb90194c9b34670daf",
+        "target_digest": "e315224df7b4a14c3b8bba76efee7f066dfba163c99222f6d72490385247912b"
+      },
       "source": {
         "authors": [
           "Fu-Tao Hu",
@@ -35,7 +59,7 @@
         "revision": "6aa0ae91b3335dd2979f553a76f97c24412948af",
         "sha256": "c2199c8ea281066e0cf95e7117356445a5929fead10549eb90194c9b34670daf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e315224df7b4a14c3b8bba76efee7f066dfba163c99222f6d72490385247912b"
     }
   }
