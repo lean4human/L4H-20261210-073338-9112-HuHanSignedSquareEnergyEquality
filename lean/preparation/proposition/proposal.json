@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be any finite connected simple undirected graph with $n=|V|$ vertices and $m=|E|$ unordered edges. Let $\\sigma:E\\to\\{+1,-1\\}$ be any signing.",
+      "id": "domain-and-signing",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (σ : Sym2 (Fin n) → Bool),\n    G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real symmetric signed adjacency matrix $A(\\Sigma)$ has entry $\\sigma(\\{u,v\\})$ at each adjacent pair $u,v$ and entry $0$ elsewhere.",
+      "id": "signed-adjacency",
+      "lean_fragment": "noncomputable def huHanSignedAdj {n : ℕ} (G : SimpleGraph (Fin n))\n    (σ : Sym2 (Fin n) → Bool) : Matrix (Fin n) (Fin n) ℝ :=\n  fun i j => if G.Adj i j then (if σ s(i,j) then 1 else -1) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\lambda_1,\\ldots,\\lambda_n$ are its eigenvalues, counted with multiplicity, set $s^+(\\Sigma)=\\sum_{\\lambda_i>0}\\lambda_i^2$.",
+      "id": "positive-square-energy",
+      "lean_fragment": "/-- Sum the squares of positive adjacency eigenvalues with multiplicity. -/\nnoncomputable def huHanPositiveSquareEnergy {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ}\n    (hA : A.IsHermitian) : ℝ :=\n  ∑ i : Fin n, if 0 < hA.eigenvalues i then (hA.eigenvalues i) ^ 2 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A switch by $\\theta:V\\to\\{+1,-1\\}$ replaces each edge sign $\\sigma(\\{u,v\\})$ by $\\theta(u)\\sigma(\\{u,v\\})\\theta(v)$. A signing is balanced if it can be switched to the all-positive signing and antibalanced if it can be switched to the all-negative signing.",
+      "id": "switching-balance-and-antibalance",
+      "lean_fragment": "def huHanBalanced {n : ℕ} (G : SimpleGraph (Fin n)) (σ : Sym2 (Fin n) → Bool) : Prop :=\n  ∃ θ : Fin n → ℝ, (∀ i, θ i = 1 ∨ θ i = -1) ∧\n    ∀ i j, G.Adj i j → huHanSignedAdj G σ i j = θ i * θ j\n\ndef huHanAntibalanced {n : ℕ} (G : SimpleGraph (Fin n)) (σ : Sym2 (Fin n) → Bool) : Prop :=\n  ∃ θ : Fin n → ℝ, (∀ i, θ i = 1 ∨ θ i = -1) ∧\n    ∀ i j, G.Adj i j → huHanSignedAdj G σ i j = -(θ i * θ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $s^+(\\Sigma)=2m-n+1$ if and only if $G$ is a tree or $\\Sigma$ is a balanced complete signed graph.",
+      "id": "upper-equality",
+      "lean_fragment": "      (sPlus = 2 * (G.edgeFinset.card : ℝ) - (n : ℝ) + 1 ↔\n        G.IsTree ∨ (G = ⊤ ∧ huHanBalanced G σ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $s^+(\\Sigma)=n-1$ if and only if $G$ is a tree or $\\Sigma$ is an antibalanced complete signed graph.",
+      "id": "lower-equality",
+      "lean_fragment": "      (sPlus = (n : ℝ) - 1 ↔ G.IsTree ∨ (G = ⊤ ∧ huHanAntibalanced G σ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6aa0ae91b3335dd2979f553a76f97c24412948af",
+  "reading": {
+    "en": {
+      "contribution": "The proposition characterizes upper equality by trees or balanced complete signed graphs and lower equality by trees or antibalanced complete signed graphs.",
+      "credit": "Fu-Tao Hu and Xiao Han prove the bounds and establish the attaining examples in arXiv:2608.18492v1. Their Problem 6.1 asks for exhaustiveness. TrureTuring subsequently records the full formal classification in HuHanSquareEnergy.result.",
+      "motivation": "The sharp positive square-energy bounds leave a structural question about all connected signed graphs attaining either endpoint up to switching and isomorphism.",
+      "statement": "Classify, up to switching and isomorphism, the connected signed graphs $\\Sigma=(G,\\sigma)$ attaining either sharp bound\n\n$$n-1\\le s^+(\\Sigma)\\le 2m-n+1.$$\n\nThe Lean target states the two complete classifications.\n\n1. $s^+(\\Sigma)=2m-n+1$ if and only if $G$ is a tree or $\\Sigma$ is a balanced complete signed graph.\n2. $s^+(\\Sigma)=n-1$ if and only if $G$ is a tree or $\\Sigma$ is an antibalanced complete signed graph.",
+      "title": "Hu–Han Problem 6.1 on equality in signed square-energy bounds"
+    },
+    "zh": {
+      "contribution": "命题给出两个双向分类。上界取等当且仅当底图为树或符号图为平衡完全图，下界取等当且仅当底图为树或符号图为反平衡完全图。",
+      "credit": "Fu-Tao Hu 和 Xiao Han 在论文中证明了锐界并给出已知取等族，问题 6.1 要求确定全部取等情形。完整形式化结论归于 TrureTuring 固定版本中的 HuHanSquareEnergy.result。",
+      "motivation": "正平方能量的两个锐界引出结构分类问题。给定任意边赋号，需要在切换与同构意义下找出所有达到任一锐界的连通符号图。",
+      "statement": "在切换与同构意义下，分类使下列锐界至少一侧取等号的连通符号图 $\\Sigma=(G,\\sigma)$。\n\n$$n-1\\le s^+(\\Sigma)\\le 2m-n+1.$$\n\nLean 目标给出两个完整分类。\n\n1. $s^+(\\Sigma)=2m-n+1$ 当且仅当 $G$ 是树，或 $\\Sigma$ 是平衡的完全符号图。\n2. $s^+(\\Sigma)=n-1$ 当且仅当 $G$ 是树，或 $\\Sigma$ 是反平衡的完全符号图。",
+      "title": "Hu–Han 问题 6.1：符号图正平方能量的等号情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073338-9112-HuHanSignedSquareEnergyEquality",
+  "review_scope": {
+    "boundary_cases": "Connectedness excludes Fin 0. A singleton is connected with zero edges and energy zero, and both endpoints are zero. The two-vertex connected graph is a tree, and its signs can be switched to either uniform signing.",
+    "correspondence": {
+      "conclusion": "The upper equality is equivalent to being a tree or a balanced complete signed graph. The lower equality is equivalent to being a tree or an antibalanced complete signed graph. The target requires both directions of both equivalences.",
+      "correspondence": "Choose a labeling of the vertex set by Fin n and extend any signing to nonedges arbitrarily. Vertex relabeling permutes the adjacency indices, and switching conjugates by diagonal signs. Both preserve the energies, so the labeled membership tests classify the requested switching and isomorphism classes.",
+      "definitions": "Section 2 uses finite simple undirected graphs, a signing on edges, the real symmetric signed adjacency and the positive eigenvalue square sum with multiplicity. Balance and antibalance are switching equivalence to the respective uniform signing.",
+      "hypotheses": "Lean universally quantifies n, the simple graph on Fin n, and its Boolean signing of unordered pairs. Only adjacent pairs contribute signs, and G.Connected supplies connectivity and nonemptiness.",
+      "reviewer": "site-review-LoGogMYU9srkv9Gk53qsXW9Rt0pZyaqSbvu_eIIbv9U",
+      "scope": "The target covers both numbered parts of Problem 6.1. The bounds and the intersection of the equality classes are established in the paper. The pinned TrureTuring result supplies the exhaustiveness left open there.",
+      "source_statement": "Problem 6.1 on page 12 asks for all connected signed graphs attaining the upper endpoint in (i) and the lower endpoint in (ii), up to switching and isomorphism."
+    },
+    "dependencies": "The target imports Mathlib for simple graphs, Hermitian spectra and finite sums. The paper supplies the known bounds and attaining cases. The separate proof candidate imports the fixed TrureTuring theorem to prove the two equivalences.",
+    "domains": "Each finite graph can be transported to Fin n. Sym2 encodes unordered pairs and provides an unrestricted Boolean extension of every signature on the edges.",
+    "nonvacuity": "Signed trees realize both equality predicates. For n at least three the all-positive and all-negative complete graphs realize the respective endpoints and give different switching classes.",
+    "preparer": "site-publication-6aa0ae91b3335dd2979f553a76f97c24412948af",
+    "reviewer": "site-review-LoGogMYU9srkv9Gk53qsXW9Rt0pZyaqSbvu_eIIbv9U",
+    "source_sha256": "c2199c8ea281066e0cf95e7117356445a5929fead10549eb90194c9b34670daf",
+    "target_digest": "e315224df7b4a14c3b8bba76efee7f066dfba163c99222f6d72490385247912b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fu-Tao Hu",
+      "Xiao Han"
+    ],
+    "locator": "arXiv:2608.18492v1, Problem 6.1(i)–(ii), p. 12.",
+    "path": "README.md",
+    "prior_credit": "Hu and Han establish the bounds in Theorem 1.1 and Corollary 1.2. Proposition 5.1 and the complete-graph examples give the attaining families, and Proposition 5.2 identifies simultaneous equality with the tree case via Lemma 2.1. TrureTuring's pinned theorem HuHanSquareEnergy.result proves that the stated families exhaust both equality cases.",
+    "revision": "6aa0ae91b3335dd2979f553a76f97c24412948af",
+    "sha256": "c2199c8ea281066e0cf95e7117356445a5929fead10549eb90194c9b34670daf"
+  },
+  "source_digest": "c2199c8ea281066e0cf95e7117356445a5929fead10549eb90194c9b34670daf",
+  "sources": {
+    "README.md": {
+      "sha256": "c2199c8ea281066e0cf95e7117356445a5929fead10549eb90194c9b34670daf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Classical Matrix\n\nnoncomputable def huHanSignedAdj {n : ℕ} (G : SimpleGraph (Fin n))\n    (σ : Sym2 (Fin n) → Bool) : Matrix (Fin n) (Fin n) ℝ :=\n  fun i j => if G.Adj i j then (if σ s(i,j) then 1 else -1) else 0\n\ntheorem huHanSignedAdj_isHermitian {n : ℕ} (G : SimpleGraph (Fin n))\n    (σ : Sym2 (Fin n) → Bool) : (huHanSignedAdj G σ).IsHermitian := by\n  change (huHanSignedAdj G σ)ᴴ = huHanSignedAdj G σ\n  ext i j\n  have hSwap : s(j,i) = s(i,j) := by rw [Sym2.eq_swap (a := j)]\n  by_cases hij : G.Adj i j\n  · cases hs : σ s(i,j) <;>\n      simp [Matrix.conjTranspose_apply, huHanSignedAdj, hij, hij.symm, hSwap, hs]\n  · have hji : ¬ G.Adj j i := fun h => hij h.symm\n    simp [Matrix.conjTranspose_apply, huHanSignedAdj, hij, hji]\n\n/-- Sum the squares of positive adjacency eigenvalues with multiplicity. -/\nnoncomputable def huHanPositiveSquareEnergy {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ}\n    (hA : A.IsHermitian) : ℝ :=\n  ∑ i : Fin n, if 0 < hA.eigenvalues i then (hA.eigenvalues i) ^ 2 else 0\n\ndef huHanBalanced {n : ℕ} (G : SimpleGraph (Fin n)) (σ : Sym2 (Fin n) → Bool) : Prop :=\n  ∃ θ : Fin n → ℝ, (∀ i, θ i = 1 ∨ θ i = -1) ∧\n    ∀ i j, G.Adj i j → huHanSignedAdj G σ i j = θ i * θ j\n\ndef huHanAntibalanced {n : ℕ} (G : SimpleGraph (Fin n)) (σ : Sym2 (Fin n) → Bool) : Prop :=\n  ∃ θ : Fin n → ℝ, (∀ i, θ i = 1 ∨ θ i = -1) ∧\n    ∀ i j, G.Adj i j → huHanSignedAdj G σ i j = -(θ i * θ j)\n\n/-- The two equality classifications in Hu–Han Problem 6.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (σ : Sym2 (Fin n) → Bool),\n    G.Connected →\n      let sPlus := huHanPositiveSquareEnergy (huHanSignedAdj_isHermitian G σ)\n      (sPlus = 2 * (G.edgeFinset.card : ℝ) - (n : ℝ) + 1 ↔\n        G.IsTree ∨ (G = ⊤ ∧ huHanBalanced G σ)) ∧\n      (sPlus = (n : ℝ) - 1 ↔ G.IsTree ∨ (G = ⊤ ∧ huHanAntibalanced G σ))\n",
+    "state": "preparing",
+    "target_digest": "e315224df7b4a14c3b8bba76efee7f066dfba163c99222f6d72490385247912b"
+  },
+  "target_id": "proposition"
+}
