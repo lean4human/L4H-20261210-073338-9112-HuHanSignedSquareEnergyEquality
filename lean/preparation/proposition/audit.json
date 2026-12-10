@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "G.Connected includes nonemptiness, excluding n = 0. The singleton with its empty edge set remains admissible.",
+      "clause": "domain-and-signing",
+      "conclusion": "A bijection from V to Fin n transports every instance to the Lean domain. Arbitrary Boolean choices off the edges leave all predicates unchanged.",
+      "definitions": "SimpleGraph has symmetric loopless adjacency. A Boolean on Sym2 extends a choice of +1 or -1 on each unordered edge.",
+      "dependencies": "The encoding uses Mathlib Fin, SimpleGraph, Sym2 and Connected. Comparisons and edge counts are finite.",
+      "hypotheses": "The sole premise of the universal classification is G.Connected. It is the connectedness of the underlying graph in section 2.",
+      "nonvacuity": "A path on two vertices has a connected underlying graph and either possible sign on its sole edge is allowed.",
+      "quantifiers": "The target uses every natural n, every SimpleGraph on Fin n, and every Boolean assignment on unordered pairs.",
+      "scope_and_credit": "Section 2 gives the signed-graph definitions and Problem 6.1 retains the full connected domain for both parts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Simplicity gives zero on the diagonal. For the one-vertex graph its only entry is zero and the sign function is irrelevant.",
+      "clause": "signed-adjacency",
+      "conclusion": "Matching the paper entry by entry identifies the real Hermitian matrix whose spectrum is used in both equivalences.",
+      "definitions": "An adjacent entry is +1 for true and -1 for false. Every nonadjacent entry is zero, giving the real symmetric signed adjacency of section 2.",
+      "dependencies": "The local lemma huHanSignedAdj_isHermitian uses graph symmetry and Sym2 symmetry to provide the witness for Mathlib eigenvalues.",
+      "hypotheses": "The definition uses a simple graph and its Boolean signing. Symmetric adjacency and equality of the two ordered representatives of an unordered pair ensure symmetry.",
+      "nonvacuity": "A two-vertex graph with its edge present has two equal off-diagonal entries, which can be +1 or -1 according to the assigned sign.",
+      "quantifiers": "The matrix definition gives an entry for every ordered pair of Fin n indices while reading the sign of the underlying unordered pair.",
+      "scope_and_credit": "The signed adjacency convention is from Hu and Han, section 2. The Lean definition and its Hermitian witness encode that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues contribute zero, and the singleton zero matrix has energy zero. Reordering the eigenvalue indices leaves the sum invariant.",
+      "clause": "positive-square-energy",
+      "conclusion": "The finite sum is s^+ in equation (2.1) and is the common scalar tested at both real-valued endpoints.",
+      "definitions": "The term for an index is the square of its real eigenvalue when the eigenvalue is strictly positive, and zero otherwise.",
+      "dependencies": "Mathlib Hermitian eigenvalues give one indexed occurrence per dimension. The target uses that indexing and a finite sum.",
+      "hypotheses": "The matrix argument carries a Hermitian witness, which the signed adjacency helper provides. The sum uses no positivity assumption on the matrix.",
+      "nonvacuity": "A signed single edge has eigenvalues 1 and -1. Its strictly positive eigenvalue contributes one to the sum.",
+      "quantifiers": "The sum ranges over all n eigenvalue occurrences of the same matrix. Equal eigenvalues at different indices contribute with their multiplicities.",
+      "scope_and_credit": "Hu and Han define the statistic in §2, equation (2.1). The target adopts their positive-eigenvalue and multiplicity conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton satisfies both predicates vacuously on edges. On a single edge the two uniform signings are switching-equivalent.",
+      "clause": "switching-balance-and-antibalance",
+      "conclusion": "Multiplication by the same two vertex signs transforms the original edge signs to uniformly +1 for balance and uniformly -1 for antibalance.",
+      "definitions": "The product of the two switching signs gives the original edge sign for balance. Its negative gives the original edge sign for antibalance.",
+      "dependencies": "The edge equations are equivalent to the switching rule in equation (2.2) by squaring the vertex signs. Harary’s theorem supplies the paper’s equivalent positive-cycle characterization of balance.",
+      "hypotheses": "The vertex signs are real numbers constrained to 1 or -1, so every sign squares to 1. Edge equations apply only when the pair is adjacent.",
+      "nonvacuity": "A positive triangle is balanced and a negative triangle is antibalanced. The triangle cycle sign is invariant under switching and distinguishes the two examples.",
+      "quantifiers": "Each predicate existentially quantifies a vertex sign function and universally checks the equation on every adjacent pair.",
+      "scope_and_credit": "These definitions use §2, and the two complete-graph alternatives attach them to the respective branches in Problem 6.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1, both the zero endpoint and the zero energy agree. The singleton is a tree and also satisfies the complete balanced alternative.",
+      "clause": "upper-equality",
+      "conclusion": "The forward implication forces a tree or a balanced complete signed graph at upper equality. The reverse implication gives upper equality for each of those families.",
+      "definitions": "The endpoint is 2m minus n plus 1 in the reals. The tree predicate concerns G, and the other branch requires G = ⊤ and balance of the signing.",
+      "dependencies": "Theorem 1.1 gives the upper bound, and Proposition 5.1 and the §5 examples give attainment. The fixed result contains the exhaustiveness direction.",
+      "hypotheses": "Connectivity is the only premise. Both equality and the structural disjunction are tested in that connected domain with arbitrary edge signs.",
+      "nonvacuity": "A signed tree attains the endpoint by Proposition 5.1. The all-positive complete graph likewise attains it by the complete-graph example in §5.",
+      "quantifiers": "The upper equivalence applies to each n, each connected simple graph on Fin n and each Boolean signing restricted to its unordered edges.",
+      "scope_and_credit": "This is Problem 6.1(i), p. 12. Hu and Han give the upper bound and the examples. TrureTuring proves the full upper equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the energy and the lower endpoint are zero. At n = 2 the signed connected graph is a tree and both endpoints coincide.",
+      "clause": "lower-equality",
+      "conclusion": "The forward implication forces a tree or an antibalanced complete signed graph at lower equality. The reverse implication gives lower equality for the entire union.",
+      "definitions": "The endpoint is n minus 1 in the reals. The alternatives require a tree, or the complete graph with a signing switchable to all-negative.",
+      "dependencies": "Corollary 1.2 establishes the lower bound. Lemma 2.1 relates the endpoints under sign reversal, and the fixed result supplies the lower equivalence.",
+      "hypotheses": "The connectedness premise applies without restrictions on signs or the number of vertices beyond nonemptiness.",
+      "nonvacuity": "Every signed tree reaches the lower endpoint. A negative triangle gives a complete antibalanced example with lower endpoint energy 2.",
+      "quantifiers": "The lower equivalence uses the same universal quantifiers and the same graph and signing as the upper equivalence.",
+      "scope_and_credit": "This is Problem 6.1(ii), p. 12. Hu and Han give the lower bound and the examples. TrureTuring proves the full lower equivalence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aa9d0b0549a82a88505c0accf7164c5370d3dbbc23652cf0582c142a072a19ad",
+  "repository": "lean4human/L4H-20261210-073338-9112-HuHanSignedSquareEnergyEquality",
+  "reviewer_operation": "site-review-LoGogMYU9srkv9Gk53qsXW9Rt0pZyaqSbvu_eIIbv9U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and arXiv:2608.18492v1 §6 cover the same connected signed graphs and both numbered endpoint questions. The six clauses follow the shared domain, signed adjacency, positive square energy, switching conditions and two equality equivalences. Relabeling by Fin n preserves adjacency, energies and the stated graph properties. The vertex sign equations are the two uniform switching conditions in §2. The manuscript gives the sharp bounds as context, with Theorem 1.1 and Corollary 1.2 proving them. Proposition 5.1, the complete-graph examples, and Proposition 5.2 give the attaining examples and their overlap. The frozen target requires both equivalences, which fully specify the two classes sought in Problem 6.1.",
+  "source_digest": "c2199c8ea281066e0cf95e7117356445a5929fead10549eb90194c9b34670daf",
+  "target_id": "proposition"
+}
